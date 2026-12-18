@@ -101,3 +101,19 @@ def is_connected(network):
 
 if __name__ == "__main__":
     print(node_query("social_network.json", "Liam", 1))
+    # 1 - Run BFS
+    # 1 - d, __ = BFS(graph, source)
+    # 2 - serach d for infinite
+    # 3 - if infinite found: return
+    # 4 - otherwise return True.
+    source_node = list(network)[0]
+    d,_ = bfs(network,source_node)
+
+    for node in d:
+        if d[node] == float("inf"):
+            return False
+        else:
+            return True
+
+if __name__ == "__main__":
+    pass
