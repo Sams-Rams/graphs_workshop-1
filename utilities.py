@@ -77,6 +77,15 @@ def node_query(network, source, dist):
     Return Value: A list of nodes with dist dist after a BFS run.; list
     '''
 
+    nodes = []
+
+    d, _ = bfs(network, source)
+
+    for node in d:
+        if d[node] == dist:
+            nodes.append(node)
+
+
 def is_connected(network):
     '''
     Purpose: To determine if a graph is connected. That is does
@@ -90,6 +99,8 @@ def is_connected(network):
         False - the graph is not connected
     '''
 
+if __name__ == "__main__":
+    print(node_query("social_network.json", "Liam", 1))
     # 1 - Run BFS
     # 1 - d, __ = BFS(graph, source)
     # 2 - serach d for infinite
