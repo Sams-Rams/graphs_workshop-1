@@ -89,3 +89,20 @@ def is_connected(network):
         True - the graph is connected
         False - the graph is not connected
     '''
+
+    # 1 - Run BFS
+    # 1 - d, __ = BFS(graph, source)
+    # 2 - serach d for infinite
+    # 3 - if infinite found: return
+    # 4 - otherwise return True.
+    source_node = list(network)[0]
+    d,_ = bfs(network,source_node)
+
+    for node in d:
+        if d[node] == float("inf"):
+            return False
+        else:
+            return True
+
+if __name__ == "__main__":
+    pass
