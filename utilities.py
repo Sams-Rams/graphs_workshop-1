@@ -63,6 +63,19 @@ def path(network, source, dest):
     Return Value: a list containing a path from soruce to 
     destination.
     '''
+    current = dest
+    graph_list = []
+    
+    _, p = bfs(network, source)
+   
+    while current != source:
+        graph_list.append(current)
+        pred = network[source] 
+        current = pred
+
+    return graph_list
+
+
 
 def node_query(network, source, dist):
     '''
@@ -89,3 +102,6 @@ def is_connected(network):
         True - the graph is connected
         False - the graph is not connected
     '''
+
+    if __name__ == "__main__":
+        path()
