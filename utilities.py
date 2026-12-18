@@ -98,3 +98,6 @@ def is_connected(network):
         True - the graph is connected
         False - the graph is not connected
     '''
+
+if __name__ == "__main__":
+    print(node_query("social_network.json", "Liam", 1))
